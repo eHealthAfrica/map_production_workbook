@@ -1,0 +1,15 @@
+# Alternative to run.sh:
+#   DIP_INPUT_DIR=./input DIP_OUTPUT_DIR=/path/to/output DIP_STATE=Yobe docker compose run --rm dipmaps
+services:
+  dipmaps:
+    build: .
+    image: dipmaps:latest
+    environment:
+      DIP_STATE: ${DIP_STATE:?set DIP_STATE to the state name}
+      DIP_OUTPUT: /data/output
+      DIP_CAMPAIGN_NAME: ${DIP_CAMPAIGN_NAME:-Vaccination Campaign}
+      DIP_CAMPAIGN_ROUND: ${DIP_CAMPAIGN_ROUND:-}
+      DIP_COORDINATION_BODY: ${DIP_COORDINATION_BODY:-}
+    volumes:
+      - ${DIP_INPUT_DIR:?set DIP_INPUT_DIR to the input folder}:/data/input:ro
+      - ${DIP_OUTPUT_DIR:?set DIP_OUTPUT_DIR to the output storage path}:/data/output

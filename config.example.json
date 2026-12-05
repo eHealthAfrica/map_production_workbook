@@ -1,0 +1,25 @@
+{
+  "_comment": "Optional. Save as config.json in the input folder. Every key is optional; delete what you do not need.",
+  "state": "Yobe",
+  "campaign_name": "December 2026 Vaccination Campaign",
+  "campaign_round": "NIPDs",
+  "coordination_body": "National Emergency Operation Center",
+  "sheet": 0,
+  "files": {
+    "workbook": "Settlement_DIP_Data.xlsx",
+    "ward": "ward.gpkg"
+  },
+  "fields": {
+    "tp": "Under_5_Target Population",
+    "day": "Day Planned"
+  },
+  "ward_fields": {"state_field": "statename", "lga_field": "lganame", "ward_field": "wardname"},
+  "road_class_field": "Classifica",
+  "ward_name_aliases": {"tarmuwa|guduram": "tarmuwa|goduram"},
+  "data_sources": {
+    "ward": "ward boundaries: INEC / eHealth Africa",
+    "poi": "POIs: GoN/NPHCDA/SPHCDA, OSGOF, GRID3, eHealth Africa and partners",
+    "road": "roads: OpenStreetMap contributors",
+    "water": "water features: eHealth Africa GIS"
+  }
+}
